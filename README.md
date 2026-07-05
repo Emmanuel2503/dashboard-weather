@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CLIMA_OS — Weather Dashboard
 
-## Getting Started
+Dashboard de clima interactivo con estética HUD/cyberpunk, construido con Next.js (App Router), React y Tailwind CSS.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 16 (App Router) + React 19, todo en JavaScript (sin TypeScript).
+- Tailwind CSS v4.
+- [lucide-react](https://lucide.dev) para iconografía.
+- Gráfico de temperatura hecho a mano con SVG (sin librerías de charts).
+
+## Arquitectura
+
+```
+app/
+  layout.js        Fuentes (Space Grotesk + JetBrains Mono) y metadata
+  page.js           Orquesta el estado: loading / error / datos de clima
+  globals.css       Tema, fondo tipo grilla HUD
+components/
+  Sidebar.js        Identidad del proyecto + buscador de ciudades
+  WeatherCard.js     Tarjeta principal (ciudad, temperatura, ícono)
+  TemperatureChart.js  Curva de temperatura 24h (SVG)
+  MetricCard.js      Tarjeta de métrica reutilizable
+  MetricsPanel.js    Humedad, presión y viento
+lib/
+  weather.js         fetchWeather(): API real de OpenWeatherMap o mock realista
+  weatherIcons.js    Mapeo de condición climática -> ícono
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cómo correr el proyecto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abre [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Datos reales vs. simulados
 
-To learn more about Next.js, take a look at the following resources:
+Por defecto el dashboard usa un **generador de datos simulados** (determinístico por ciudad, con estados de carga realistas) para que funcione sin configuración.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para conectar datos reales:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Crea una cuenta gratuita en [OpenWeatherMap](https://openweathermap.org/api) y obtén tu API key.
+2. Copia `.env.local.example` a `.env.local`.
+3. Completa `NEXT_PUBLIC_OPENWEATHER_API_KEY` con tu key.
+4. Reinicia `npm run dev`.
 
-## Deploy on Vercel
+El sidebar muestra una etiqueta `MOCK` o `LIVE` según la fuente de datos activa.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El proyecto está listo para desplegarse en [Vercel](https://vercel.com/new): recuerda configurar la variable de entorno `NEXT_PUBLIC_OPENWEATHER_API_KEY` en el panel del proyecto si quieres datos reales en producción.
